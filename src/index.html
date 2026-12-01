@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>月の見える方角</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/astronomy.browser.min.js"></script>
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../">開発ラボ</a>
+        <h1>月の見える方角</h1>
+        <p>観測地点と時刻から、月の方角・高さ・満ち欠けを調べます。</p>
+      </header>
+      <div class="inputs">
+        <label
+          >観測地点<select id="city">
+            <option value="tokyo">東京</option>
+            <option value="sapporo">札幌</option>
+            <option value="sendai">仙台</option>
+            <option value="osaka">大阪</option>
+            <option value="fukuoka">福岡</option>
+            <option value="naha">那覇</option>
+            <option value="manual">緯度・経度を指定</option>
+          </select></label
+        ><button type="button" id="gps">現在地を使う</button>
+      </div>
+      <div id="manual" hidden>
+        <div class="inputs">
+          <label
+            >緯度（北が正）<input
+              id="lat"
+              inputmode="decimal"
+              type="number"
+              step="any"
+              min="-90"
+              max="90" /></label
+          ><label
+            >経度（東が正）<input
+              id="lon"
+              inputmode="decimal"
+              type="number"
+              step="any"
+              min="-180"
+              max="180"
+          /></label>
+        </div>
+      </div>
+      <p id="locStatus" role="status" class="sub"></p>
+      <div class="inputs">
+        <label
+          >日時（日本時間）<input
+            type="datetime-local"
+            id="time"
+            min="2000-01-01T00:00"
+            max="2099-12-31T23:59"
+            step="60" /></label
+        ><button type="button" id="now">現在の時刻</button>
+      </div>
+      <div class="time-nav">
+        <button id="prev" type="button">1時間前</button
+        ><button id="next" type="button">1時間後</button>
+      </div>
+      <p id="error" role="status"></p>
+      <article id="results">
+        <section class="lead">
+          <div>
+            <p class="place" id="context"></p>
+            <h2 id="heading"></h2>
+            <p id="above"></p>
+            <dl class="measure">
+              <div>
+                <dt>方位角</dt>
+                <dd id="az"></dd>
+              </div>
+              <div>
+                <dt>高度</dt>
+                <dd id="alt"></dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="lunar">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <circle cx="48" cy="48" r="39" class="dark" />
+              <path id="light" />
+            </svg>
+            <figcaption>
+              <b id="phase"></b><br /><span id="frac"></span>
+            </figcaption>
+          </figure>
+        </section>
+        <p id="backdrop"></p>
+        <p id="upcoming" class="sub"></p>
+        <section aria-labelledby="trackTitle">
+          <h2 id="trackTitle">月の高さの変化</h2>
+          <p class="sub">
+            選んだ時刻の6時間前から18時間後まで。破線は地平線です。
+          </p>
+          <svg
+            id="plot"
+            viewBox="0 0 600 150"
+            role="img"
+            aria-labelledby="chartDescription"
+          >
+            <title id="chartDescription"></title>
+            <line x1="0" x2="600" y1="75" y2="75" class="horizon" />
+            <path id="track" />
+            <circle id="point" r="5" />
+          </svg>
+          <div class="axis"><span id="from"></span><span id="to"></span></div>
+        </section>
+      </article>
+      <section>
+        <h2>方位磁針</h2>
+        <button type="button" id="compass">方位磁針を使う</button>
+        <p id="bearing" role="status" class="sub">
+          スマホを縦向きで水平に持ち、上端を空に向けたい方角に合わせます。
+        </p>
+      </section>
+      <details>
+        <summary>計算条件とプライバシー</summary>
+        <p>
+          標高0
+          m、大気差を含めない月の中心の位置です。雲・山・建物・昼の明るさによる見え方は判定しません。月の図は満ち欠けの模式図で、空での傾きや月食の影を示しません。背景の星座は観測地点から見た月の中心が入る領域です。
+        </p>
+        <p>
+          方位角は真北が0°、東が90°。端末の方位は磁北を基準にする場合があり、地磁気や機種によるずれがあります。相対角度だけを返す端末では表示しません。
+        </p>
+        <p>
+          現在地はボタンを押して許可した場合だけ使います。入力した時刻・場所・方位は外部に送らず、保存しません。
+        </p>
+        <a href="https://github.com/cosinekitty/astronomy" rel="noreferrer"
+          >Astronomy Engine 2.1.19（MIT）</a
+        >
+      </details>
+      <noscript>計算にはJavaScriptが必要です。</noscript>
+    </main>
+  </body>
+</html>

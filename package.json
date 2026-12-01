@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "astronomy-engine": "2.1.19"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1",
+    "prettier": "3.6.2"
+  },
+  "name": "xpotato-moon-sky",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/sky.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "private": true
+}

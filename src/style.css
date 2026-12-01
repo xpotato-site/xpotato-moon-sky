@@ -1,0 +1,207 @@
+:root {
+  color-scheme: light dark;
+  --paper: var(--bt-surface, #fbfaf8);
+  --ink: var(--bt-text, #211e28);
+  --line: var(--bt-border, #81758b);
+  --accent: var(--bt-accent, #5b4382);
+  --night: #272136;
+  --moon: #fff0bd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: var(--bt-surface, #221f27);
+    --ink: var(--bt-text, #f6f2f9);
+    --line: var(--bt-border, #a497ae);
+    --accent: var(--bt-accent, #d2b8ff);
+    --night: #342a46;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1rem/1.55 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  width: min(100%, 50rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+h1 {
+  font-size: clamp(1.65rem, 4vw, 2.4rem);
+  margin: 0.7rem 0 0.25rem;
+  letter-spacing: 0.03em;
+}
+h2 {
+  font-size: 1.17rem;
+  margin: 0.65rem 0;
+}
+a {
+  color: var(--accent);
+}
+header > p {
+  margin: 0.3rem 0 1.1rem;
+}
+.inputs,
+.time-nav {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.inputs label {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+input,
+select,
+button {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  color: inherit;
+  min-height: 44px;
+  background: var(--paper);
+  padding: 0.35rem 0.65rem;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--accent);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.time-nav {
+  margin-top: 0.5rem;
+}
+.sub,
+.axis,
+dt {
+  font-size: 0.85rem;
+}
+.sub {
+  margin: 0.45rem 0;
+}
+.sub:empty,
+#error:empty {
+  display: none;
+}
+#error:not(:empty) {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 0.5rem;
+}
+.lead {
+  border-block: 1px solid var(--line);
+  margin-block: 1rem;
+  padding: 0.65rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, 8rem);
+  gap: 0.4rem;
+  align-items: center;
+}
+.place {
+  margin: 0.3rem 0;
+  font-size: 0.83rem;
+}
+.lead h2 {
+  font-size: clamp(1.65rem, 4vw, 2.3rem);
+  margin: 0;
+}
+.lead p {
+  margin-block: 0.2rem;
+}
+.measure {
+  display: flex;
+  gap: 1.15rem;
+  margin: 0.6rem 0;
+}
+.measure dd {
+  margin: 0;
+}
+.lunar {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+}
+.lunar svg {
+  width: min(100%, 6rem);
+  display: block;
+  margin: auto;
+}
+.dark {
+  fill: var(--night);
+  stroke: var(--line);
+}
+#light {
+  fill: var(--moon);
+}
+section + section,
+details {
+  margin-top: 1.25rem;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 0.55rem;
+}
+#plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-inline-start: 1px solid var(--line);
+}
+.horizon {
+  stroke: var(--line);
+  stroke-dasharray: 5 5;
+}
+#track {
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+}
+#point {
+  fill: var(--ink);
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+}
+.axis span:last-child {
+  text-align: end;
+}
+#manual {
+  margin: 0.55rem 0;
+}
+details {
+  font-size: 0.88rem;
+}
+summary {
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+@media (max-width: 26rem) {
+  #manual input {
+    width: 8rem;
+  }
+  .lead > div {
+    min-width: 0;
+  }
+  .inputs {
+    gap: 0.35rem;
+  }
+}
