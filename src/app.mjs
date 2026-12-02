@@ -34,10 +34,8 @@ function draw() {
       series = curve(A, date, loc);
     $("results").hidden = false;
     put("error", "");
-    put(
-      "context",
-      (city?.[0] ?? "指定地点") + "　" + fmt(date).replace("T", " ") + " JST",
-    );
+    const place = city?.[0] ?? `緯度 ${Number($("lat").value)}°　経度 ${Number($("lon").value)}°`;
+    put("context", place + "\n" + fmt(date).replace("T", " ") + " JST");
     put("heading", m.alt >= 0 ? m.direction + "の空" : "地平線の下");
     put(
       "above",
@@ -89,16 +87,30 @@ function draw() {
     );
   }
 }
-function cancelGeo() {
+const GEO_WAIT_TIMEOUT_MS = 15000;
+let geoWaitTimer = null;
+
+function cancelGeo(message = "") {
   geoToken++;
+  if (geoWaitTimer !== null) {
+    clearTimeout(geoWaitTimer);
+    geoWaitTimer = null;
+  }
   $("gps").disabled = false;
-  put("locStatus", "");
+  put("gps", "現在地を使う");
+  put("locStatus", message);
 }
 $("city").addEventListener("change", () => {
   cancelGeo();
   $("manual").hidden = $("city").value !== "manual";
+  $("manual-open").setAttribute("aria-expanded", String(!$("manual").hidden));
   draw();
 });
+$("manual-open").onclick = () => {
+  $("city").value = "manual";
+  $("city").dispatchEvent(new Event("change", { bubbles: true }));
+  $("lat").focus({ preventScroll: true });
+};
 for (const id of ["lat", "lon"])
   $(id).addEventListener("input", () => {
     cancelGeo();
@@ -119,34 +131,36 @@ function shift(s) {
 $("prev").onclick = () => shift(-1);
 $("next").onclick = () => shift(1);
 $("gps").onclick = () => {
+  if (geoWaitTimer !== null) {
+    cancelGeo("現在地の待機を終了しました。");
+    return;
+  }
   if (!navigator.geolocation || !isSecureContext) {
-    put(
-      "locStatus",
-      "現在地は利用できません。地点を選ぶか、緯度・経度を入力してください。",
-    );
+    put("locStatus", "現在地は利用できません。");
     return;
   }
   const token = ++geoToken;
-  $("gps").disabled = true;
+  const isCurrent = () => token === geoToken && !document.hidden;
+  put("gps", "現在地の待機を終了");
   put("locStatus", "現在地を確認中…");
+  geoWaitTimer = setTimeout(() => {
+    if (!isCurrent()) return;
+    cancelGeo("応答がないため待機を終了しました。");
+  }, GEO_WAIT_TIMEOUT_MS);
   navigator.geolocation.getCurrentPosition(
     (pos) => {
-      if (token !== geoToken) return;
-      $("gps").disabled = false;
+      if (!isCurrent()) return;
+      cancelGeo("現在地を反映しました。");
       $("city").value = "manual";
       $("manual").hidden = false;
+      $("manual-open").setAttribute("aria-expanded", "true");
       $("lat").value = pos.coords.latitude.toFixed(4);
       $("lon").value = pos.coords.longitude.toFixed(4);
-      put("locStatus", "現在地を反映しました。位置は保存しません。");
       draw();
     },
     () => {
-      if (token !== geoToken) return;
-      $("gps").disabled = false;
-      put(
-        "locStatus",
-        "現在地を取得できません。地点選択と手入力はそのまま使えます。",
-      );
+      if (!isCurrent()) return;
+      cancelGeo("現在地を取得できません。");
     },
     { timeout: 8000, maximumAge: 60000, enableHighAccuracy: false },
   );
@@ -154,6 +168,8 @@ $("gps").onclick = () => {
 function stop(message) {
   compassToken++;
   clearTimeout(compassTimer);
+  clearTimeout(compassPermissionTimer);
+  compassPermissionTimer = undefined;
   active = false;
   pending = false;
   removeEventListener("deviceorientation", orient);
@@ -163,6 +179,8 @@ function stop(message) {
   put("compass", "方位磁針を使う");
   put("bearing", message);
 }
+const COMPASS_PERMISSION_TIMEOUT_MS = 12000;
+let compassPermissionTimer;
 function waitReading() {
   clearTimeout(compassTimer);
   compassTimer = setTimeout(() => {
@@ -205,12 +223,18 @@ $("compass").onclick = async () => {
   pending = true;
   $("compass").disabled = true;
   try {
-    if (
-      typeof ctor.requestPermission === "function" &&
-      (await ctor.requestPermission(true)) !== "granted"
-    )
-      throw Error("denied");
-    if (token !== compassToken) return;
+    if (typeof ctor.requestPermission === "function") {
+      put("bearing", "許可の応答を待っています。");
+      compassPermissionTimer = setTimeout(() => {
+        if (token === compassToken && pending)
+          stop("方位の許可を確認できませんでした。月の方位角はそのまま使えます。");
+      }, COMPASS_PERMISSION_TIMEOUT_MS);
+      const permission = await ctor.requestPermission(true);
+      if (token !== compassToken) return;
+      if (permission !== "granted") throw Error("denied");
+      clearTimeout(compassPermissionTimer);
+      compassPermissionTimer = undefined;
+    }
     active = true;
     pending = false;
     $("compass").disabled = false;
