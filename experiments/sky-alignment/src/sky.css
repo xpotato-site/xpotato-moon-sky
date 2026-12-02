@@ -1,0 +1,26 @@
+.sky-guide {
+  box-sizing: border-box;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: max(1rem, env(safe-area-inset-top)) max(.6rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-left));
+  color: #1f2937;
+  font: 1rem/1.55 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sky-guide h1 { margin: 0; font-size: 1.45rem; }
+.sky-guide .scene, .sky-guide .source { color: #4b5563; font-size: .9rem; }
+.sky-guide .scene { margin: .2rem 0 1rem; }
+.sky-guide h2 { margin: 0; font-size: 1.05rem; }
+.sky-guide .sky { border-radius: .75rem; background: #1c2636; color: #f3f5f9; padding: 1rem; }
+.sky-guide .direction { font-size: clamp(1.3rem, 5vw, 2rem); margin: .1rem 0 .6rem; font-weight: 650; }
+.sky-guide svg { display: block; width: 100%; height: auto; background: #192231; }
+.sky-guide svg text { fill: #f3f5f9; font: 12px system-ui, sans-serif; }
+.sky-guide .caption { color: #dce1e8; font-size: .85rem; margin: .6rem 0 0; }
+.sky-guide #controls { margin: 1rem 0; }
+.sky-guide label { display: flex; justify-content: space-between; gap: 1rem; }
+.sky-guide label:first-of-type { margin-top: .7rem; }
+.sky-guide input { display: block; box-sizing: border-box; width: 100%; height: 44px; margin: 0; accent-color: #26548b; }
+.sky-guide button { min-height: 44px; padding: .5rem 1rem; border: 1px solid #26548b; border-radius: .4rem; color: white; background: #264e7c; font: inherit; }
+.sky-guide button:disabled { background: #eceff3; border-color: #89929d; color: #434e5e; }
+.sky-guide :focus-visible { outline: 3px solid #976112; outline-offset: 2px; }
+.sky-guide #alignment { min-block-size: 3.2em; margin: .5rem 0; font-size: .9rem; }
