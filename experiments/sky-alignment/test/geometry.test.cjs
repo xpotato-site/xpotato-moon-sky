@@ -19,6 +19,19 @@ test("方位を [0, 360) に戻し、北をまたぐ最短の符号付き差を�
   assert.throws(() => wrapAzimuth(NaN), RangeError);
 });
 
+test("±180 度の隣接値を丸めず、ちょうど反対の方位は -180 度にそろえる", () => {
+  const step = 2 ** -45; // Spacing between adjacent doubles at 180 degrees.
+  const below = 180 - step;
+  const above = 180 + step;
+  assert.equal(signedAzimuthDelta(0, below), below);
+  assert.equal(signedAzimuthDelta(0, above), -below);
+  assert.equal(signedAzimuthDelta(below, 0), -below);
+  assert.equal(signedAzimuthDelta(above, 0), below);
+  assert.equal(signedAzimuthDelta(180, 0), -180);
+  assert.equal(signedAzimuthDelta(-722, 722), 4);
+  assert.equal(signedAzimuthDelta(722, -722), -4);
+});
+
 test("月を中央にした一回の読みで両軸を補正し、移動後も差分を保つ", () => {
   assert.deepEqual(calibration, { azimuthOffset: 4, altitudeOffset: -2 });
   assert.deepEqual(guidance(moon, sample, calibration, fov).offset, { azimuth: 0, altitude: 0 });

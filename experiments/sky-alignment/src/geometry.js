@@ -10,7 +10,10 @@
   }
 
   function signedAzimuthDelta(from, to) {
-    return wrapAzimuth(wrapAzimuth(to) - wrapAzimuth(from) + 180) - 180;
+    const delta = wrapAzimuth(to) - wrapAzimuth(from);
+    if (delta >= 180) return delta - 360;
+    if (delta < -180) return delta + 360;
+    return delta;
   }
 
   function validPoint(point) {
