@@ -54,8 +54,12 @@ export function coords(lati, longi) {
   return { lat, lon };
 }
 export function horizontal(A, date, loc) {
-  const o = new A.Observer(loc.lat, loc.lon, 0);
-  const e = A.Equator("Moon", date, o, true, true);
+  return airlessHorizontal(A, "Moon", date, loc, 0);
+}
+export function airlessHorizontal(A, body, date, loc, elevationMeters) {
+  const o = new A.Observer(loc.lat, loc.lon, elevationMeters);
+  // Topocentric equator of date with aberration, then horizon without refraction.
+  const e = A.Equator(body, date, o, true, true);
   const h = A.Horizon(date, o, e.ra, e.dec);
   return { alt: h.altitude, az: h.azimuth };
 }
