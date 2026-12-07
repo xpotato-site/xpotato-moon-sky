@@ -10,7 +10,7 @@
   "version": "0.1.0",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test tests/sky.test.mjs",
+    "test": "node --test tests/sky.test.mjs experiments/sky-alignment/test/ephemeris.test.mjs",
     "test:browser": "node tests/browser.mjs"
   },
   "private": true

@@ -1,0 +1,71 @@
+{
+  "source": "NASA/JPL Horizons API",
+  "apiVersion": "1.2",
+  "timeScale": "UTC (Horizons UT)",
+  "apparent": "AIRLESS",
+  "center": "coord@399 (Earth, DE441)",
+  "quantity": "4 (apparent azimuth and elevation in degrees)",
+  "targets": {
+    "moon": {
+      "id": 301,
+      "ephemeris": "DE441"
+    },
+    "saturn": {
+      "id": 699,
+      "ephemeris": "sat441l"
+    }
+  },
+  "cases": [
+    {
+      "name": "tokyo-evening",
+      "utc": "2026-12-18T09:30:00Z",
+      "observer": {
+        "lat": 35.6581,
+        "lon": 139.7414,
+        "elevationMeters": 0
+      },
+      "moon": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27139.7414%2C35.6581%2C0%27&TLIST=%272026-Dec-18%2009%3A30%3A00%27&TIME_TYPE=%27UT%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27&COMMAND=%27301%27",
+        "row": " 2026-Dec-18 09:30:00.000, ,m,  182.810221287,      61.425613709,"
+      },
+      "saturn": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27139.7414%2C35.6581%2C0%27&TLIST=%272026-Dec-18%2009%3A30%3A00%27&TIME_TYPE=%27UT%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27&COMMAND=%27699%27",
+        "row": " 2026-Dec-18 09:30:00.000, ,m,  181.637179952,      55.186524512,"
+      }
+    },
+    {
+      "name": "tokyo-horizon",
+      "utc": "2026-12-18T15:30:00Z",
+      "observer": {
+        "lat": 35.6581,
+        "lon": 139.7414,
+        "elevationMeters": 0
+      },
+      "moon": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27139.7414%2C35.6581%2C0%27&TLIST=%272026-Dec-18%2015%3A30%3A00%27&TIME_TYPE=%27UT%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27&COMMAND=%27301%27",
+        "row": " 2026-Dec-18 15:30:00.000, ,m,  276.558547090,       5.439786147,"
+      },
+      "saturn": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27139.7414%2C35.6581%2C0%27&TLIST=%272026-Dec-18%2015%3A30%3A00%27&TIME_TYPE=%27UT%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27&COMMAND=%27699%27",
+        "row": " 2026-Dec-18 15:30:00.000, ,m,  271.384096939,      -0.457454582,"
+      }
+    },
+    {
+      "name": "south-north",
+      "utc": "2026-12-18T18:52:00Z",
+      "observer": {
+        "lat": -35,
+        "lon": 0,
+        "elevationMeters": 0
+      },
+      "moon": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%270%2C-35%2C0%27&TLIST=%272026-Dec-18%2018%3A52%3A00%27&TIME_TYPE=%27UT%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27&COMMAND=%27301%27",
+        "row": " 2026-Dec-18 18:52:00.000,*,m,    3.093215163,      44.407911257,"
+      },
+      "saturn": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%270%2C-35%2C0%27&TLIST=%272026-Dec-18%2018%3A52%3A00%27&TIME_TYPE=%27UT%27&QUANTITIES=%274%27&APPARENT=%27AIRLESS%27&EXTRA_PREC=%27YES%27&CSV_FORMAT=%27YES%27&COMMAND=%27699%27",
+        "row": " 2026-Dec-18 18:52:00.000,*,m,  356.463583716,      54.088123092,"
+      }
+    }
+  ]
+}
